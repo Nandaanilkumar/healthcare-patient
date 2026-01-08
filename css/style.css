@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Background for Login & Register ===== */
+body {
+    background: url("../assets/docbg.png") no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+}
+
+/* ===== Center Container (Login & Register) ===== */
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== Card Layout (Login, Register & Dashboard Cards) ===== */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    width: 400px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Card title */
+.card h2 {
+    text-align: center;
+    color: #005eff;
+    margin-bottom: 20px;
+}
+
+/* ===== Role Buttons ===== */
+.role-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.role-buttons button {
+    flex: 1;
+    margin: 3px;
+    padding: 8px;
+    border: none;
+    background: #e3edff;
+    color: #005eff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.role-buttons button.active {
+    background: #005eff;
+    color: white;
+}
+
+/* ===== Inputs ===== */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* ===== Primary Button ===== */
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #005eff;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #0047c2;
+}
+
+/* ===== Links ===== */
+.link {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.link a {
+    color: #005eff;
+    text-decoration: none;
+}
+
+/* ===== Dashboard Layout ===== */
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    background: #005eff;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 10px;
+    margin-bottom: 5px;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #003fa3;
+    border-radius: 5px;
+}
+
+/* Main area */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* ===== MAKE DASHBOARD TEXT WHITE ===== */
+.main h2,
+.main h3,
+.main p {
+    color: white;
+}
+
+/* ===== Dashboard Cards ===== */
+.main .card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Keep text inside cards DARK ===== */
+.main .card h3,
+.main .card p {
+    color: #333;
+}
+
+/* ===== Role selection as radio buttons ===== */
+
+.role-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+/* Hide real radio button */
+.role-option input {
+    display: none;
+}
+
+/* Button look */
+.role-option span {
+    display: block;
+    padding: 8px 12px;
+    background: #e3edff;
+    color: #005eff;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* When selected */
+.role-option input:checked + span {
+    background: #005eff;
+    color: white;
+}

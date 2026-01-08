@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Patient</h3>
+        <a href="patient.html">Dashboard</a>
+        <a href="book-appointment.html">Book Appointment</a>
+        <a href="#">Diagnostic Tests</a>
+        <a href="#">Prescriptions</a>
+        <a href="#">Medical History</a>
+        <a href="#">Payments</a>
+        <a href="index.html">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <h2>Book Doctor Appointment</h2>
+
+        <div class="card appointment-card">
+            <form class="appointment-form">
+
+                <div class="form-group">
+                    <label>Doctor Specialization</label>
+                    <select>
+                        <option>General Physician</option>
+                        <option>Cardiologist</option>
+                        <option>Dermatologist</option>
+                        <option>Orthopedic</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <select>
+                        <option>Dr. Sharma</option>
+                        <option>Dr. Mehta</option>
+                        <option>Dr. Kumar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date">
+                </div>
+
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time">
+                </div>
+
+                <button class="btn" type="button"
+                        onclick="alert('Appointment booked (dummy)')">
+                    Book Appointment
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
