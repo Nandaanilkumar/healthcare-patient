@@ -10,12 +10,24 @@
 
     <!-- Sidebar -->
     <div class="sidebar">
+
+        <!-- Profile -->
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">L</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Lab:</strong> City Diagnostics</p>
+                <p><strong>Email:</strong> lab@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
         <h3>Lab Technician</h3>
-        <a href="#">Dashboard</a>
-        <a href="#">Test Bookings</a>
-        <a href="#">Update Test Results</a>
-        <a href="#">Test Prices</a>
-        <a href="index.html">Logout</a>
+
+        <a href="lab.html">Dashboard</a>
+        <a href="lab-tests.html">Test Bookings</a>
+        <a href="lab-results.html">Update Test Results</a>
+        <a href="lab-prices.html">Test Prices</a>
+
     </div>
 
     <!-- Main Content -->
@@ -34,6 +46,17 @@
 
     </div>
 </div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
 
 </body>
 </html>

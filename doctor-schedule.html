@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor - Schedule</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">D</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Dr. John</p>
+                <p><strong>Email:</strong> doctor@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Doctor</h3>
+        <a href="doctor.html">Dashboard</a>
+        <a href="doctor-appointments.html">Appointments</a>
+        <a href="doctor-prescriptions.html">Prescriptions</a>
+        <a href="doctor-patients.html">Patient Records</a>
+        <a href="doctor-schedule.html">Schedule</a>
+    </div>
+
+    <div class="main">
+        <h2>Schedule</h2>
+
+        <!-- Current Schedule -->
+        <div class="card" id="currentScheduleCard">
+            <h3 style="display:flex; justify-content:space-between; align-items:center;">
+                Current Schedule
+                <button class="btn small-btn" onclick="showEdit()">Edit</button>
+            </h3>
+
+            <p id="workTimeText">🕘 Working Hours: 09:00 AM - 05:00 PM</p>
+            <p id="breakTimeText">🍽️ Break Time: 01:00 PM - 02:00 PM</p>
+            <p>📅 Monday to Friday</p>
+        </div>
+
+        <!-- Edit Form (Hidden by default) -->
+        <div class="card" id="editScheduleCard" style="display:none;">
+            <h3>Edit Schedule</h3>
+
+            <label>Working Start Time</label>
+            <input type="time" id="startTime" value="09:00">
+
+            <label>Working End Time</label>
+            <input type="time" id="endTime" value="17:00">
+
+            <label>Break Start Time</label>
+            <input type="time" id="breakStart" value="13:00">
+
+            <label>Break End Time</label>
+            <input type="time" id="breakEnd" value="14:00">
+
+            <br><br>
+            <button class="btn" onclick="saveSchedule()">Save</button>
+            <button class="btn" style="background:#999;" onclick="cancelEdit()">Cancel</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+
+function showEdit() {
+    document.getElementById("editScheduleCard").style.display = "block";
+}
+
+function cancelEdit() {
+    document.getElementById("editScheduleCard").style.display = "none";
+}
+
+function saveSchedule() {
+    const start = document.getElementById("startTime").value;
+    const end = document.getElementById("endTime").value;
+    const breakStart = document.getElementById("breakStart").value;
+    const breakEnd = document.getElementById("breakEnd").value;
+
+    if (!start || !end || !breakStart || !breakEnd) {
+        alert("Please fill all time fields");
+        return;
+    }
+
+    document.getElementById("workTimeText").innerText =
+        "🕘 Working Hours: " + formatTime(start) + " - " + formatTime(end);
+
+    document.getElementById("breakTimeText").innerText =
+        "🍽️ Break Time: " + formatTime(breakStart) + " - " + formatTime(breakEnd);
+
+    document.getElementById("editScheduleCard").style.display = "none";
+
+    alert("Schedule updated successfully!");
+}
+
+function formatTime(time) {
+    const [h, m] = time.split(":");
+    let hour = parseInt(h);
+    let suffix = hour >= 12 ? "PM" : "AM";
+    if (hour > 12) hour -= 12;
+    if (hour === 0) hour = 12;
+    return hour.toString().padStart(2, "0") + ":" + m + " " + suffix;
+}
+</script>
+
+</body>
+</html>

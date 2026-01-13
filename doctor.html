@@ -10,30 +10,55 @@
 
     <!-- Sidebar -->
     <div class="sidebar">
+
+        <!-- Profile Section -->
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">D</div>
+
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Dr.Nanda </p>
+                <p><strong>Email:</strong> doctor@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
         <h3>Doctor</h3>
-        <a href="#">Dashboard</a>
-        <a href="#">Appointments</a>
-        <a href="#">Issue Prescription</a>
-        <a href="#">Patient Records</a>
-        <a href="index.html">Logout</a>
+
+        <a href="doctor.html">Dashboard</a>
+        <a href="doctor-appointments.html">Appointments</a>
+        <a href="doctor-prescriptions.html">Prescriptions</a>
+        <a href="doctor-patients.html">Patient Records</a>
+        <a href="doctor-schedule.html">Schedule</a>
+
     </div>
 
-    <!-- Main Content -->
+    <!-- Main -->
     <div class="main">
         <h2>Welcome, Doctor</h2>
 
         <div class="card">
             <h3>Today's Appointments</h3>
-            <p>No appointments scheduled today.</p>
+            <p>No appointments today.</p>
         </div>
 
         <div class="card">
             <h3>Pending Prescriptions</h3>
-            <p>No pending prescriptions.</p>
+            <p>No pending tasks.</p>
         </div>
-
     </div>
+
 </div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
 
 </body>
 </html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payments</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">P</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Patient User</p>
+                <p><strong>Email:</strong> patient@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Patient</h3>
+        <a href="patient.html">Dashboard</a>
+        <a href="search-doctors.html">Search Doctors</a>
+        <a href="book-appointment.html">Book Appointment</a>
+        <a href="diagnostic-tests.html">Diagnostic Tests</a>
+        <a href="prescriptions.html">Prescriptions</a>
+        <a href="medical-history.html">Medical History</a>
+        <a href="payments.html">Payments</a>
+    </div>
+
+    <div class="main">
+        <h2>Payments</h2>
+
+        <!-- Card styled same size & spacing as Prescriptions -->
+        <div class="card" style="width: fit-content; max-width: 90%; padding: 18px 25px;">
+
+            <table width="100%" style="border-collapse: collapse; margin: 5px;">
+                <tr>
+                    <th align="left" style="padding: 10px 14px;">Date</th>
+                    <th align="left" style="padding: 10px 14px;">Service</th>
+                    <th align="left" style="padding: 10px 14px;">Amount</th>
+                    <th align="left" style="padding: 10px 14px;">Status</th>
+                    <th align="left" style="padding: 10px 14px;">Receipt</th>
+                </tr>
+
+                <tr>
+                    <td style="padding: 10px 14px;">2026-01-10</td>
+                    <td style="padding: 10px 14px;">Doctor Appointment</td>
+                    <td style="padding: 10px 14px;">₹500</td>
+                    <td style="padding: 10px 14px;">Paid</td>
+                    <td style="padding: 10px 14px;">
+                        <button class="btn small-btn" onclick="downloadReceipt('Doctor Appointment', '2026-01-10', '500')">
+                            Download
+                        </button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 10px 14px;">2026-01-08</td>
+                    <td style="padding: 10px 14px;">Blood Test</td>
+                    <td style="padding: 10px 14px;">₹700</td>
+                    <td style="padding: 10px 14px;">Paid</td>
+                    <td style="padding: 10px 14px;">
+                        <button class="btn small-btn" onclick="downloadReceipt('Blood Test', '2026-01-08', '700')">
+                            Download
+                        </button>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+
+// Download receipt
+function downloadReceipt(service, date, amount) {
+    const content = `
+    <html>
+    <head>
+        <title>Payment Receipt</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                padding: 30px;
+            }
+            h2 {
+                text-align: center;
+            }
+            .box {
+                border: 1px solid #333;
+                padding: 20px;
+                margin-top: 20px;
+            }
+            p {
+                font-size: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>Payment Receipt</h2>
+        <div class="box">
+            <p><strong>Patient:</strong> Patient User</p>
+            <p><strong>Service:</strong> ${service}</p>
+            <p><strong>Date:</strong> ${date}</p>
+            <p><strong>Amount:</strong> ₹${amount}</p>
+            <p><strong>Status:</strong> Paid</p>
+        </div>
+    </body>
+    </html>
+    `;
+
+    const blob = new Blob([content], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "receipt.html";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

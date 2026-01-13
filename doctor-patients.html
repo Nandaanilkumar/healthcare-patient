@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor - Patient Records</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">D</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Dr. John</p>
+                <p><strong>Email:</strong> doctor@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Doctor</h3>
+        <a href="doctor.html">Dashboard</a>
+        <a href="doctor-appointments.html">Appointments</a>
+        <a href="doctor-prescriptions.html">Prescriptions</a>
+        <a href="doctor-patients.html">Patient Records</a>
+        <a href="doctor-schedule.html">Schedule</a>
+    </div>
+
+    <div class="main">
+        <h2>Patient Records</h2>
+
+        <div class="card">
+            <table width="100%" cellpadding="10">
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Last Visit</th>
+                    <th>Condition</th>
+                </tr>
+
+                <tr>
+                    <td>Rahul Nair</td>
+                    <td>32</td>
+                    <td>10-01-26</td>
+                    <td>Blood Pressure</td>
+                </tr>
+
+                <tr>
+                    <td>Anita Joseph</td>
+                    <td>28</td>
+                    <td>05-01-26</td>
+                    <td>Skin Allergy</td>
+                </tr>
+
+                <tr>
+                    <td>Suresh Kumar</td>
+                    <td>45</td>
+                    <td>20-12-25</td>
+                    <td>Diabetes</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

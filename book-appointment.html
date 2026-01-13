@@ -8,16 +8,25 @@
 
 <div class="dashboard">
 
-    <!-- Sidebar -->
-    <div class="sidebar">
+        <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">P</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Patient User</p>
+                <p><strong>Email:</strong> patient@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
         <h3>Patient</h3>
         <a href="patient.html">Dashboard</a>
+        <a href="search-doctors.html">Search Doctors</a>
         <a href="book-appointment.html">Book Appointment</a>
-        <a href="#">Diagnostic Tests</a>
-        <a href="#">Prescriptions</a>
-        <a href="#">Medical History</a>
-        <a href="#">Payments</a>
-        <a href="index.html">Logout</a>
+        <a href="diagnostic-tests.html">Diagnostic Tests</a>
+        <a href="prescriptions.html">Prescriptions</a>
+	<a href="medical-history.html">Medical History</a>
+	<a href="payments.html">Payments</a>
+
     </div>
 
     <!-- Main Content -->
@@ -56,8 +65,7 @@
                     <input type="time">
                 </div>
 
-                <button class="btn" type="button"
-                        onclick="alert('Appointment booked (dummy)')">
+                <button class="btn" type="button" onclick="alert('Appointment booked (dummy)')">
                     Book Appointment
                 </button>
 

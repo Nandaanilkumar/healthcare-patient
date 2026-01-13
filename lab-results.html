@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab - Update Test Results</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <!-- Profile -->
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">L</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Lab:</strong> City Diagnostics</p>
+                <p><strong>Email:</strong> lab@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Lab Technician</h3>
+        <a href="lab.html">Dashboard</a>
+        <a href="lab-tests.html">Test Bookings</a>
+        <a href="lab-results.html">Update Test Results</a>
+        <a href="lab-prices.html">Test Prices</a>
+    </div>
+
+    <div class="main">
+        <h2>Update Test Results</h2>
+
+        <div class="card" style="min-width: 500px;">
+            <table width="100%" cellpadding="20" cellspacing="10" style="border-collapse: separate; text-align: center;">
+                <tr>
+                    <td><strong>Patient Name</strong></td>
+                    <td><input type="text"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>Test Name</strong></td>
+                    <td><input type="text"></td>
+                </tr>
+
+                <tr>
+                    <td><strong>Result</strong></td>
+                    <td>
+                        <textarea style="width:100%; height:100px; padding:10px;"></textarea>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <button class="btn">Save Result</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

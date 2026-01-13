@@ -1,33 +1,35 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>MediConnect - Register</title>
+    <title>Patient Registration</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <div class="container">
     <div class="card">
-        <h2>Create Account</h2>
+        <h2>Patient Registration</h2>
 
         <input type="text" placeholder="Full Name">
         <input type="email" placeholder="Email">
         <input type="text" placeholder="Phone Number">
         <input type="password" placeholder="Password">
+        <input type="password" placeholder="Confirm Password">
 
-        <select>
-            <option>Patient</option>
-            <option>Doctor</option>
-            <option>Lab Technician</option>
-        </select>
-
-        <button class="btn">Register</button>
+        <button class="btn" onclick="register()">Register</button>
 
         <div class="link">
-            Already registered? <a href="index.html">Login</a>
+            Already have an account? <a href="index.html">Login</a>
         </div>
     </div>
 </div>
+
+<script>
+function register() {
+    alert("Registration successful! (Dummy Frontend)");
+    window.location.href = "index.html";
+}
+</script>
 
 </body>
 </html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor - Appointments</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Soft status colors */
+        .status-pending {
+            color: #f39c12;   /* soft orange */
+            font-weight: 500;
+        }
+
+        .status-confirmed {
+            color: #2e9b4e;   /* soft green */
+            font-weight: 500;
+        }
+
+        .status-rejected {
+            color: #e5533d;   /* soft red */
+            font-weight: 500;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            font-size: 13px;
+            margin-right: 5px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .btn-approve {
+            background: #2e9b4e;
+        }
+
+        .btn-reject {
+            background: #e5533d;
+        }
+
+        /* Prevent name wrapping */
+        .patient-name {
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">D</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Dr. John Mathew</p>
+                <p><strong>Email:</strong> doctor@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Doctor</h3>
+        <a href="doctor.html">Dashboard</a>
+        <a href="doctor-appointments.html">Appointments</a>
+        <a href="doctor-prescriptions.html">Prescriptions</a>
+        <a href="doctor-patients.html">Patient Records</a>
+        <a href="doctor-schedule.html">Schedule</a>
+    </div>
+
+    <div class="main">
+        <h2>Appointments</h2>
+
+        <!-- Stable, good-looking width -->
+        <div class="card" style="min-width: 850px;">
+
+            <table width="100%" cellpadding="10">
+                <tr>
+                    <th style="width: 140px;">Date</th>
+                    <th style="width: 120px;">Time</th>
+                    <th style="width: 220px;">Patient</th>
+                    <th style="width: 120px;">Status</th>
+                    <th style="width: 200px;">Action</th>
+                </tr>
+
+                <tr>
+                    <td>12-01-26</td>
+                    <td>10:30 AM</td>
+                    <td class="patient-name">Rahul Nair</td>
+                    <td class="status status-pending">Pending</td>
+                    <td>
+                        <button class="action-btn btn-approve" onclick="approve(this)">Approve</button>
+                        <button class="action-btn btn-reject" onclick="reject(this)">Reject</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>12-01-26</td>
+                    <td>11:15 AM</td>
+                    <td class="patient-name">Anita Joseph</td>
+                    <td class="status status-confirmed">Confirmed</td>
+                    <td>-</td>
+                </tr>
+
+                <tr>
+                    <td>12-01-26</td>
+                    <td>12:00 PM</td>
+                    <td class="patient-name">Suresh Kumar</td>
+                    <td class="status status-pending">Pending</td>
+                    <td>
+                        <button class="action-btn btn-approve" onclick="approve(this)">Approve</button>
+                        <button class="action-btn btn-reject" onclick="reject(this)">Reject</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>13-01-26</td>
+                    <td>09:45 AM</td>
+                    <td class="patient-name">Meera Menon</td>
+                    <td class="status status-confirmed">Confirmed</td>
+                    <td>-</td>
+                </tr>
+
+                <tr>
+                    <td>13-01-26</td>
+                    <td>11:30 AM</td>
+                    <td class="patient-name">Vikram Narayan Singh</td>
+                    <td class="status status-pending">Pending</td>
+                    <td>
+                        <button class="action-btn btn-approve" onclick="approve(this)">Approve</button>
+                        <button class="action-btn btn-reject" onclick="reject(this)">Reject</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>13-01-26</td>
+                    <td>03:00 PM</td>
+                    <td class="patient-name">Neha Sharma</td>
+                    <td class="status status-confirmed">Confirmed</td>
+                    <td>-</td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleProfile() {
+    const p = document.getElementById("profilePanel");
+    p.style.display = (p.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+
+// Approve appointment
+function approve(btn) {
+    const row = btn.parentElement.parentElement;
+    const statusCell = row.querySelector(".status");
+
+    statusCell.innerText = "Confirmed";
+    statusCell.className = "status status-confirmed";
+    row.cells[4].innerHTML = "-";
+}
+
+// Reject appointment
+function reject(btn) {
+    const row = btn.parentElement.parentElement;
+    const statusCell = row.querySelector(".status");
+
+    statusCell.innerText = "Rejected";
+    statusCell.className = "status status-rejected";
+    row.cells[4].innerHTML = "-";
+}
+</script>
+
+</body>
+</html>

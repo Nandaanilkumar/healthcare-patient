@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diagnostic Tests</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+        <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">P</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Patient User</p>
+                <p><strong>Email:</strong> patient@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Patient</h3>
+        <a href="patient.html">Dashboard</a>
+        <a href="search-doctors.html">Search Doctors</a>
+        <a href="book-appointment.html">Book Appointment</a>
+        <a href="diagnostic-tests.html">Diagnostic Tests</a>
+        <a href="prescriptions.html">Prescriptions</a>
+	<a href="medical-history.html">Medical History</a>
+	<a href="payments.html">Payments</a>
+
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+        <h2>Diagnostic Tests</h2>
+
+        <div class="card">
+            <input type="text" id="searchTestInput" placeholder="Search test by name..." onkeyup="filterTests()">
+        </div>
+
+        <div class="card">
+            <table id="testsTable" width="100%" cellpadding="10">
+                <thead>
+                    <tr>
+                        <th>Test Name</th>
+                        <th>Lab</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Blood Test</td>
+                        <td>City Lab</td>
+                        <td>₹500</td>
+                        <td><a class="btn" href="book-test.html?test=Blood Test&lab=City Lab">Book</a></td>
+                    </tr>
+                    <tr>
+                        <td>X-Ray</td>
+                        <td>HealthCare Lab</td>
+                        <td>₹800</td>
+                        <td><a class="btn" href="book-test.html?test=X-Ray&lab=HealthCare Lab">Book</a></td>
+                    </tr>
+                    <tr>
+                        <td>ECG</td>
+                        <td>Metro Lab</td>
+                        <td>₹600</td>
+                        <td><a class="btn" href="book-test.html?test=ECG&lab=Metro Lab">Book</a></td>
+                    </tr>
+                    <tr>
+                        <td>MRI Scan</td>
+                        <td>Advanced Diagnostics</td>
+                        <td>₹3000</td>
+                        <td><a class="btn" href="book-test.html?test=MRI Scan&lab=Advanced Diagnostics">Book</a></td>
+                    </tr>
+                    <tr>
+                        <td>CT Scan</td>
+                        <td>Advanced Diagnostics</td>
+                        <td>₹2500</td>
+                        <td><a class="btn" href="book-test.html?test=CT Scan&lab=Advanced Diagnostics">Book</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function filterTests() {
+    const input = document.getElementById("searchTestInput");
+    const filter = input.value.toLowerCase();
+    const table = document.getElementById("testsTable");
+    const tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        const td = tr[i].getElementsByTagName("td")[0];
+        if (td) {
+            const txtValue = td.textContent.toLowerCase();
+            tr[i].style.display = txtValue.includes(filter) ? "" : "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>

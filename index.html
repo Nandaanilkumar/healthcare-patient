@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>MediConnect - Login</title>
+    <title>Login</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -10,42 +10,61 @@
     <div class="card">
         <h2>Sign In</h2>
 
-        <!-- Role Selection (Radio Buttons styled as buttons) -->
+        <!-- Role Selection -->
         <div class="role-buttons">
-
-            <label class="role-option">
-                <input type="radio" name="role" value="patient" checked>
-                <span>Patient</span>
-            </label>
-
-            <label class="role-option">
-                <input type="radio" name="role" value="doctor">
-                <span>Doctor</span>
-            </label>
-
-            <label class="role-option">
-                <input type="radio" name="role" value="lab">
-                <span>Lab</span>
-            </label>
-
-            <label class="role-option">
-                <input type="radio" name="role" value="admin">
-                <span>Admin</span>
-            </label>
-
+            <button id="btnPatient" class="active" onclick="selectRole('patient')">Patient</button>
+            <button id="btnDoctor" onclick="selectRole('doctor')">Doctor</button>
+            <button id="btnLab" onclick="selectRole('lab')">Lab</button>
+            <button id="btnAdmin" onclick="selectRole('admin')">Admin</button>
         </div>
 
-        <input type="email" placeholder="Email">
-        <input type="password" placeholder="Password">
+        <!-- Login Form -->
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
 
         <button class="btn" onclick="login()">Login</button>
 
-        <div class="link">
+        <div class="link" id="registerLink">
             New user? <a href="register.html">Register</a>
         </div>
     </div>
 </div>
 
-<script src="js/app.js"></script>
+<script>
+let selectedRole = "patient"; // default
+
+function selectRole(role) {
+    selectedRole = role;
+
+    // Reset button styles
+    document.getElementById("btnPatient").classList.remove("active");
+    document.getElementById("btnDoctor").classList.remove("active");
+    document.getElementById("btnLab").classList.remove("active");
+    document.getElementById("btnAdmin").classList.remove("active");
+
+    // Highlight selected
+    if (role === "patient") document.getElementById("btnPatient").classList.add("active");
+    if (role === "doctor") document.getElementById("btnDoctor").classList.add("active");
+    if (role === "lab") document.getElementById("btnLab").classList.add("active");
+    if (role === "admin") document.getElementById("btnAdmin").classList.add("active");
+
+    // Show register link ONLY for patient
+    const register = document.getElementById("registerLink");
+    if (role === "patient") {
+        register.style.display = "block";
+    } else {
+        register.style.display = "none";
+    }
+}
+
+function login() {
+    // Demo login: redirect based on selected role
+    if (selectedRole === "patient") window.location.href = "patient.html";
+    if (selectedRole === "doctor") window.location.href = "doctor.html";
+    if (selectedRole === "lab") window.location.href = "lab.html";
+    if (selectedRole === "admin") window.location.href = "admin.html";
+}
+</script>
+
 </body>
 </html>

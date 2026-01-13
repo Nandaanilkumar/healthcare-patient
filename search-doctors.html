@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Doctors</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+       <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">P</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Patient User</p>
+                <p><strong>Email:</strong> patient@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Patient</h3>
+        <a href="patient.html">Dashboard</a>
+        <a href="search-doctors.html">Search Doctors</a>
+        <a href="book-appointment.html">Book Appointment</a>
+        <a href="diagnostic-tests.html">Diagnostic Tests</a>
+        <a href="prescriptions.html">Prescriptions</a>
+	<a href="medical-history.html">Medical History</a>
+	<a href="payments.html">Payments</a>
+
+  
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <h2>Find a Doctor</h2>
+
+        <!-- Search Box -->
+        <div class="card">
+            <input type="text" id="searchInput" placeholder="Search by doctor name or specialization..." onkeyup="filterDoctors()">
+        </div>
+
+        <!-- Doctors Table -->
+        <div class="card">
+            <table id="doctorsTable" width="100%" cellpadding="10">
+                <thead>
+                    <tr>
+                        <th align="left">Doctor Name</th>
+                        <th align="left">Specialization</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dr. Anil Kumar</td>
+                        <td>Cardiologist</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Meera Sharma</td>
+                        <td>Dermatologist</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Rajesh Nair</td>
+                        <td>Orthopedic</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Priya Menon</td>
+                        <td>General Physician</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Sunil Das</td>
+                        <td>Neurologist</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function filterDoctors() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const table = document.getElementById("doctorsTable");
+    const tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        const tdName = tr[i].getElementsByTagName("td")[0];
+        const tdSpec = tr[i].getElementsByTagName("td")[1];
+
+        if (tdName && tdSpec) {
+            const txtValue = (tdName.textContent + " " + tdSpec.textContent).toLowerCase();
+            if (txtValue.indexOf(filter) > -1) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>

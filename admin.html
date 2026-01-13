@@ -10,31 +10,56 @@
 
     <!-- Sidebar -->
     <div class="sidebar">
+
+        <!-- Profile Section -->
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">A</div>
+
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Admin</p>
+                <p><strong>Email:</strong> admin@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
         <h3>Admin</h3>
-        <a href="#">Dashboard</a>
+
+        <a href="admin.html">Dashboard</a>
         <a href="#">Manage Users</a>
-        <a href="#">Doctors & Labs</a>
-        <a href="#">Appointments</a>
+        <a href="#">Manage Doctors</a>
+        <a href="#">Manage Labs</a>
         <a href="#">Payments</a>
-        <a href="index.html">Logout</a>
+        <a href="#">Reports</a>
+
     </div>
 
-    <!-- Main Content -->
+    <!-- Main -->
     <div class="main">
         <h2>Welcome, Admin</h2>
 
         <div class="card">
             <h3>System Overview</h3>
-            <p>All systems are running normally.</p>
+            <p>All systems running normally.</p>
         </div>
 
         <div class="card">
-            <h3>Recent Payments</h3>
-            <p>No recent payment records.</p>
+            <h3>User Statistics</h3>
+            <p>No statistics available.</p>
         </div>
-
     </div>
+
 </div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
 
 </body>
 </html>

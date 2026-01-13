@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor - Prescriptions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">D</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Dr. John</p>
+                <p><strong>Email:</strong> doctor@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Doctor</h3>
+        <a href="doctor.html">Dashboard</a>
+        <a href="doctor-appointments.html">Appointments</a>
+        <a href="doctor-prescriptions.html">Prescriptions</a>
+        <a href="doctor-patients.html">Patient Records</a>
+        <a href="doctor-schedule.html">Schedule</a>
+    </div>
+
+    <div class="main">
+        <h2>Prescriptions</h2>
+
+        <!-- Add Prescription -->
+        <div class="card">
+            <h3>Issue New Prescription</h3>
+
+            <input type="text" id="patientName" placeholder="Patient Name">
+            <input type="text" id="diagnosis" placeholder="Diagnosis">
+            <textarea id="medicines" placeholder="Medicines & Instructions"
+                style="width:100%; height:100px; padding:10px; margin-top:8px;"></textarea>
+
+            <br><br>
+            <button class="btn" onclick="addPrescription()">Save Prescription</button>
+        </div>
+
+        <!-- Prescription List -->
+        <!-- WIDER WHITE BOX -->
+        <div class="card" style="min-width: 1000px;">
+            <h3>Issued Prescriptions</h3>
+
+            <table id="prescriptionTable"
+                   style="
+                        width: 100%;
+                        text-align: center;
+                        border-collapse: separate;
+                        border-spacing: 16px 10px;
+                   ">
+                <tr>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Diagnosis</th>
+                    <th>Medicines</th>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+
+function logout() {
+    window.location.href = "index.html";
+}
+
+// Load saved prescriptions on page load
+window.onload = function() {
+    const data = JSON.parse(localStorage.getItem("prescriptions")) || [];
+    data.forEach(p => addRowToTable(p.date, p.patient, p.diagnosis, p.medicines));
+};
+
+// Add prescription
+function addPrescription() {
+    const patient = document.getElementById("patientName").value.trim();
+    const diagnosis = document.getElementById("diagnosis").value.trim();
+    const medicines = document.getElementById("medicines").value.trim();
+
+    if (patient === "" || diagnosis === "" || medicines === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    const today = new Date();
+    const date =
+        String(today.getDate()).padStart(2, '0') + "-" +
+        String(today.getMonth() + 1).padStart(2, '0') + "-" +
+        String(today.getFullYear()).slice(-2);
+
+    addRowToTable(date, patient, diagnosis, medicines);
+
+    // Save to localStorage
+    const existing = JSON.parse(localStorage.getItem("prescriptions")) || [];
+    existing.push({ date, patient, diagnosis, medicines });
+    localStorage.setItem("prescriptions", JSON.stringify(existing));
+
+    // Clear inputs
+    document.getElementById("patientName").value = "";
+    document.getElementById("diagnosis").value = "";
+    document.getElementById("medicines").value = "";
+
+    alert("Prescription added successfully!");
+}
+
+// Add row to table
+function addRowToTable(date, patient, diagnosis, medicines) {
+    const table = document.getElementById("prescriptionTable");
+    const row = table.insertRow(1);
+
+    row.insertCell(0).innerText = date;
+    row.insertCell(1).innerText = patient;
+    row.insertCell(2).innerText = diagnosis;
+    row.insertCell(3).innerText = medicines;
+}
+</script>
+
+</body>
+</html>

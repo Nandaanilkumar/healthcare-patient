@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical History</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+    /* Add gap only BETWEEN rows, not at top or bottom */
+    .row-gap:not(:last-child) td {
+        border-bottom: 12px solid transparent;
+    }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <div class="profile-box">
+            <div class="profile-icon" onclick="toggleProfile()">P</div>
+            <div class="profile-panel" id="profilePanel">
+                <p><strong>Name:</strong> Patient User</p>
+                <p><strong>Email:</strong> patient@test.com</p>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3>Patient</h3>
+        <a href="patient.html">Dashboard</a>
+        <a href="search-doctors.html">Search Doctors</a>
+        <a href="book-appointment.html">Book Appointment</a>
+        <a href="diagnostic-tests.html">Diagnostic Tests</a>
+        <a href="prescriptions.html">Prescriptions</a>
+        <a href="medical-history.html">Medical History</a>
+        <a href="payments.html">Payments</a>
+    </div>
+
+    <div class="main">
+        <h2>Medical History</h2>
+
+        <!-- Tight & clean card -->
+        <div class="card" style="width: fit-content; max-width: 90%; padding: 18px 25px;">
+
+            <table width="100%" style="border-collapse: collapse; margin: 5px;">
+                <tr>
+                    <th align="left" style="padding: 10px 12px;">Date</th>
+                    <th align="left" style="padding: 10px 12px;">Doctor</th>
+                    <th align="left" style="padding: 10px 12px;">Diagnosis</th>
+                    <th align="left" style="padding: 10px 12px;">Notes</th>
+                </tr>
+
+                <tr class="row-gap">
+                    <td style="padding: 10px 12px;">2026-01-10</td>
+                    <td style="padding: 10px 12px;">Dr. John</td>
+                    <td style="padding: 10px 12px;">Hypertension</td>
+                    <td style="padding: 10px 12px;">Regular medication prescribed</td>
+                </tr>
+
+                <tr class="row-gap">
+                    <td style="padding: 10px 12px;">2025-12-15</td>
+                    <td style="padding: 10px 12px;">Dr. Smith</td>
+                    <td style="padding: 10px 12px;">Skin Allergy</td>
+                    <td style="padding: 10px 12px;">Avoid dust and take antihistamines</td>
+                </tr>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+function toggleProfile() {
+    const panel = document.getElementById("profilePanel");
+    panel.style.display = (panel.style.display === "block") ? "none" : "block";
+}
+function logout() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
